@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For BAVANA MAH ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(to bottom right, #ffd6e7, #fff0f5);
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* Royal Aura Background */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: radial-gradient(circle, rgba(255,182,193,0.3), transparent 70%);
+  animation: bgGlow 4s infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes bgGlow {
+  0% { transform: scale(1); opacity: 0.3; }
+  50% { transform: scale(1.1); opacity: 0.5; }
+  100% { transform: scale(1); opacity: 0.3; }
+}
+
+/* Glowing Name */
+@keyframes glow {
+  0% { text-shadow: 0 0 10px #ff4da6, 0 0 20px #ff66b2, 0 0 30px #ff1a75; }
+  50% { text-shadow: 0 0 20px #ff66b2, 0 0 40px #ff1a75, 0 0 60px #ff4da6; }
+  100% { text-shadow: 0 0 10px #ff4da6, 0 0 20px #ff66b2, 0 0 30px #ff1a75; }
+}
+
+.queen-name {
+  font-size: 50px;
+  font-weight: bold;
+  color: #ff1a75;
+  animation: glow 2s infinite;
+  margin-top: 40px;
+  position: relative;
+  z-index: 1;
+}
+
+.question {
+  font-size: 28px;
+  margin-top: 20px;
+  color: #333;
+  z-index: 1;
+  position: relative;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  margin: 20px;
+  transition: 0.3s;
+  position: relative;
+  z-index: 1;
+}
+
+.yes-btn {
+  background: #28a745;
+  color: white;
+}
+
+.no-btn {
+  background: #dc3545;
+  color: white;
+  position: absolute;
+  cursor: pointer;
+}
+
+/* Floating Hearts */
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+.love-letter {
+  margin-top: 50px;
+  font-size: 20px;
+  line-height: 1.8;
+  padding: 30px;
+  color: #ff1a75;
+  text-align: left;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+</style>
+</head>
+
+<body>
+
+<h1 class="queen-name">BAVANA MAH ❤️👑</h1>
+<div class="question">Will you be mine forever? 💍</div>
+
+<button class="yes-btn" onclick="yesClicked()">Yes My Love 💖</button>
+<button class="no-btn" id="noBtn">No 😢</button>
+
+<!-- Confetti / Fireworks library -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+/* Move NO Button */
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", function() {
+  const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+  const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+/* FIREWORK FUNCTION */
+function launchFireworks(duration = 3000) {
+  var end = Date.now() + duration;
+
+  (function frame() {
+    confetti({
+      particleCount: 7,
+      angle: 60,
+      spread: 55,
+      origin: { x: 0 }
+    });
+    confetti({
+      particleCount: 7,
+      angle: 120,
+      spread: 55,
+      origin: { x: 1 }
+    });
+
+    if (Date.now() < end) {
+      requestAnimationFrame(frame);
+    }
+  }());
+}
+
+/* YES CLICKED */
+function yesClicked() {
+
+  launchFireworks(); // 🎆 Fireworks
+
+  setTimeout(() => {
+    document.body.innerHTML = `
+      <h1 class="queen-name">BAVANA MAH Said YES 💍❤️👑</h1>
+      <div class="love-letter" id="loveLetter"></div>
+
+      <!-- YouTube background song -->
+      <iframe width="0" height="0"
+        src="https://www.youtube.com/embed/bfRJtnrEjDc?autoplay=1&loop=1&playlist=bfRJtnrEjDc"
+        frameborder="0"
+        allow="autoplay; encrypted-media">
+      </iframe>
+    `;
+    typeLetter(loveText, document.getElementById("loveLetter"));
+  }, 1500);
+}
+
+/* Floating Hearts Generator */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  const colors = ['#ff4da6', '#ff1a75', '#ffd700'];
+  heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+  heart.style.transform = `rotate(${Math.random() * 360}deg)`;
+  document.body.appendChild(heart);
+
+  setTimeout(() => { heart.remove(); }, 5000);
+}
+
+setInterval(createHeart, 300);
+
+/* Love Letter Typing Effect */
+const loveText = `
+<b>“நீ தான் என் வாழ்க்கை” 🩵</b><br><br>
+நான் உன்னை ஒரு நாள் காதலிக்கவில்லை…😘<br>
+என் வாழ்க்கை முழுக்க காதலிக்கிறேன்…♾️💞<br><br>
+மழை போல வந்து போகும் காதல் இல்லை இது…🌧️💞<br>
+வானம் போல எப்போதும் மேல் நின்று காக்கும் காதல்…☁️💫<br><br>
+என் சிரிப்புக்கு காரணம் நீ…😊<br>
+என் அமைதிக்குள் ஒலிக்கும் இதய துடிப்பும் நீ…💓<br>
+நான் வழி தெரியாமல் தவிக்கும் போது<br>
+என்னை வழிநடத்தும் ஒளி நீ…🌟<br><br>
+உன் பெயரை சொல்லும் ஒவ்வொரு நொடியும்<br>
+என் இதயம் உனக்காக துடிக்கிறது…😍<br>
+உன் கையை பிடித்த அந்த நொடி முதல்<br>
+என் உலகமே மாற்றம் ஆனது…🌏❤️<br><br>
+சண்டைகள் வரலாம்…⚡<br>
+தவறுகள் நடக்கலாம்…❌<br>
+ஆனா ஒரு விஷயம் மட்டும் மாறாது —<br>
+நான் உன் மீது கொண்ட காதல்…💘<br><br>
+உலகம் முழுக்க இருள் வந்தாலும்<br>
+உனக்காக நான் ஒளியாக இருப்பேன்…🌟<br>
+நேரம் அனைத்தையும் மாற்றினாலும்<br>
+உன்னிடம் இருக்கும் என் காதல் மட்டும்<br>
+ஒருபோதும் மாறாது…💖<br><br>
+நீ என் வாழ்க்கையின் ஒரு பகுதி இல்லை…🤍<br>
+நீ தான் என் வாழ்க்கை…💕💎<br><br>
+எனக்கு ஆயிரம் பிறவி கிடைத்தாலும்<br>
+ஒவ்வொரு பிறவியிலும்<br>
+நான் தேடிப் பிடிப்பது உன்னையே…💑<br>
+காதலிப்பது உன்னையே…🥹🫶🏻<br>
+என்றும்… என்றும்… என்றும்… ❤️
+Love you di thangow 😘🙈🫣
+`;
+
+function typeLetter(text, container) {
+  let i = 0;
+  container.innerHTML = "";
+  const interval = setInterval(() => {
+    container.innerHTML += text[i];
+    i++;
+    if (i >= text.length) clearInterval(interval);
+  }, 25);
+}
+
+/* Periodic Mini Fireworks */
+setInterval(() => { launchFireworks(1000); }, 7000);
+
+</script>
+</body>
+</html>
